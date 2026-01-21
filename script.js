@@ -30,4 +30,4 @@ function getHumanChoice() {
         return write;
     }
     }
-    getHumanChoice(); 
+    console.log(getHumanChoice()); 
