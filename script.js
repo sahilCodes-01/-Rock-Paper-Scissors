@@ -1,8 +1,3 @@
-// 1 create the function called getComputerChoice
-// 2 write return for maths random method
-//write function called getHumanChoice
-// write method to prompt user for input
-// write input condition for rock paper scissors`
 
 function getComputerChoice() {
     const num = Math.random();
@@ -30,8 +25,6 @@ function getHumanChoice() {
 
 }
 
-let computerScore = 0;
-let humanScore = 0;
 
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
@@ -42,34 +35,58 @@ function playRound(humanChoice, computerChoice) {
     }
 
 
-    else if (humanChoice === "rock" && computerChoice === "scissors") {
-        humanScore++
-        console.log("you win! rock beats scissors");
-    }
-    else if (humanChoice === "paper" && computerChoice === "rock") {
-        humanScore++
-        console.log("you win! paper beats rock");
-    }
-
-    else if (humanChoice === "scissors" && computerChoice === "paper") {
-        humanScore++
-        console.log("you win! scissor beats paper");
+    else if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
+        console.log("You win this round!");
+        return "human";
     }
 
     else {
-        computerScore++
-        console.log("you lose! " + computerChoice + " beats " + humanChoice);
-
+        console.log("You lose this round!");
+        return "computer";
     }
 
 }
-// Get the player's choice once and store it
-let humanSelection = getHumanChoice();
-// Get the computer's choice once and store it
-let computerSelection = getComputerChoice();
 
-// Log the stored choices to verify they are correct
-console.log("Human choice:", humanSelection);
-console.log("Computer choice:", computerSelection);
 
-playRound(humanSelection, computerSelection);
+function playGame() {
+
+    // Scores start fresh for each game
+    let humanScore = 0;
+    let computerScore = 0;
+
+    for (let round = 1; round <= 5; round++) {
+        console.log("Round" + round)
+
+        let humanSelection = getHumanChoice();
+        let computerSelection = getComputerChoice();
+
+        let result = playRound(humanSelection, computerSelection);
+
+        // Update scores based on result
+        if (result === "human") {
+            humanScore++;
+        } else if (result === "computer") {
+            computerScore++;
+        }
+
+
+        console.log("Score → Human:", humanScore, "Computer:", computerScore);
+    }
+
+    // Decide final winner
+    if (humanScore > computerScore) {
+        console.log("You win the game!");
+    } else if (computerScore > humanScore) {
+        console.log(" Computer wins the game!");
+    } else {
+        console.log(" The game is a tie!");
+    }
+
+
+}
+
+playGame();
