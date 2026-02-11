@@ -1,4 +1,9 @@
 
+const resultDiv = document.querySelector("#result")
+const btns = document.querySelectorAll(".choice")
+const scoreDiv = document.querySelector("#score")
+
+//Getting computer choice by random
 function getComputerChoice() {
     const num = Math.random();
     let result = "";
@@ -15,23 +20,15 @@ function getComputerChoice() {
     return result;
 }
 
-function getHumanChoice() {
-    let write = prompt("Enter rock, paper, or scissors:");
-    return write.toLowerCase().trim();
 
-    if (write === "paper" || write === "rock" || write === "scissors") {
-        return write;
-    }
-
-}
-
-
+//Compare the HumanChoice and ComputerChoice And get the result
 function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
+
 
     if (humanChoice === computerChoice) {
 
-        console.log("It's a tie!");
+        resultDiv.textContent = "The match is tie"
+        return "tie";
     }
 
 
@@ -40,53 +37,67 @@ function playRound(humanChoice, computerChoice) {
         (humanChoice === "paper" && computerChoice === "rock") ||
         (humanChoice === "scissors" && computerChoice === "paper")
     ) {
-        console.log("You win this round!");
+        resultDiv.textContent = "You win the match ";
         return "human";
     }
 
     else {
-        console.log("You lose this round!");
+        resultDiv.textContent = "You lose the match"
         return "computer";
     }
 
 }
 
+// Scores start fresh for each game
+let humanScore = 0;
+let computerScore = 0;
 
-function playGame() {
+//Update score of each round
+function updateScore(winner) {
+    if (winner === "human") humanScore++;
+    if (winner === "computer") computerScore++;
 
-    // Scores start fresh for each game
-    let humanScore = 0;
-    let computerScore = 0;
+    scoreDiv.textContent = `Human: ${humanScore} | Computer: ${computerScore}`;
+}
 
-    for (let round = 1; round <= 5; round++) {
-        console.log("Round" + round)
+//Decide the final winner after 5 roung
 
-        let humanSelection = getHumanChoice();
-        let computerSelection = getComputerChoice();
-
-        let result = playRound(humanSelection, computerSelection);
-
-        // Update scores based on result
-        if (result === "human") {
-            humanScore++;
-        } else if (result === "computer") {
-            computerScore++;
-        }
-
-
-        console.log("Score → Human:", humanScore, "Computer:", computerScore);
+function checkGameWinner() {
+    if (humanScore === 5) {
+        resultDiv.textContent = "You won the game";
+        disableButton();
     }
 
-    // Decide final winner
-    if (humanScore > computerScore) {
-        console.log("You win the game!");
-    } else if (computerScore > humanScore) {
-        console.log(" Computer wins the game!");
-    } else {
-        console.log(" The game is a tie!");
+    else if (computerScore === 5) {
+        resultDiv.textContent = "You lose the game";
+        disableButton();
     }
-
 
 }
 
-playGame();
+//Stop the checking function after getting winner
+function disableButton() {
+    btns.forEach((button) => {
+        button.disabled = true;
+    });
+}
+
+//the click button where the event start
+//loop thorugh the button which user click and then execute the event function
+btns.forEach((button) => {
+    button.addEventListener('click', (e) => {
+        const humanChoice = e.currentTarget.id;
+        const computerChoice = getComputerChoice();
+
+        const winner = playRound(humanChoice, computerChoice);
+        updateScore(winner);
+        checkGameWinner();
+    });
+});
+
+
+
+
+
+
+
